@@ -2,14 +2,14 @@
   <img src="https://img.shields.io/badge/Language-English-blue?style=flat-square&logo=google-translate&logoColor=white" alt="English">
 </a>
 <a href="README-TR.md">
-  <img src="https://img.shields.io/badge/Dil-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
+  <img src="https://img.shields.io/badge/Language-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
 </a>
 
   <br />
   <br />
 
 <div align="center">
-  <img src="md/logo.png" width="120" height="120" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" />
   <br />
   <br />
 
@@ -22,12 +22,15 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
   <p>
-    <a href="#architectural">Mimari</a> •
+    <a href="#about">Hakkında</a> •
+    <a href="#what-you-need-to-know">Bilmeniz Gerekenler</a> •
+    <a href="#architecture">Mimari</a> •
     <a href="#security">Güvenlik</a> •
-    <a href="#standart-bots">Standart Botlar</a> •
-    <a href="#main-bot">Main Bot</a> •
+    <a href="#standard-bots">Standart Botlar</a> •
+    <a href="#main-bot">Ana Bot</a> •
     <a href="#environment-variables">Yapılandırma</a> •
     <a href="#installation">Kurulum</a> •
+    <a href="#project-structure">Proje Yapısı</a> •
     <a href="#license">Lisans</a>
   </p>
 
@@ -35,7 +38,7 @@
   <br />
 </div>
 
-## 📋 Hakkında
+## 📋 Hakkında <a id="about"></a>
 
 **Kintaro Discord Bots**, tek bir makinede aynı anda birden fazla Discord botunu çalıştırmak için geliştirilmiş monorepo yapısında bir projedir. Proje, **discord.js v14** kullanılarak oluşturulmuş toplamda **11 Discord botu** içerir.
 
@@ -57,7 +60,7 @@ Tüm botlar modüler command/event handler yapısını takip eder ve her biri ba
 
 Ayrıntılı kontrol için her botun kendi `deploy.js` ve `clear.js` dosyaları da tek tek çalıştırılabilir.
 
-## 🏗️ Mimari <a id="architectural"></a>
+## 🏗️ Mimari <a id="architecture"></a>
 
 Her bot `all/` dizini içerisinde, kendi klasöründe yaşadığı düz bir monorepo yapısını takip eder.
 
@@ -108,7 +111,7 @@ Tüm botlar iki katmanlı yerleşik bir güvenlik sistemine sahiptir. tercihler 
 - `KINTARO_BOT_PUBLIC=false`: Bot yalnızca yetkili sunucuda (`GUILD_ID`) çalışır. Başka bir sunucuya eklendiğinde bir uyarı gönderir ve otomatik olarak ayrılır.
 - `KINTARO_BOT_QUIT_UNVERIFIED_ALL_SERVERS=true`: Başlangıçta bot, şu anda bulunduğu tüm sunucuları kontrol eder ve yetkili `GUILD_ID` ile eşleşmeyenlerden ayrılır.
 
-## 🔷 Standart Botlar <a id="standart-bots"></a>
+## 🔷 Standart Botlar <a id="standard-bots"></a>
 
 Aşağıdaki **10 adet bot**, aynı hafif mimariyi paylaşır.
 
@@ -128,7 +131,7 @@ Her standart bot aşağıdaki yetenekleri içerir:
 
 ### Standart Bot Ortam Değişkenleri
 
-| Variable                                  | Description                                      | Default    |
+| Değişken                                  | Açıklama                                      | Örnek    |
 | ----------------------------------------- | ------------------------------------------------ | ---------- |
 | `DISCORD_TOKEN`                           | Bot kimlik doğrulama belirteci (token)           | —          |
 | `CLIENT_ID`                               | Bot uygulaması istemci (client) ID'si            | —          |
@@ -139,11 +142,13 @@ Her standart bot aşağıdaki yetenekleri içerir:
 | `KINTARO_JUMP_VOICE_AUTO_JOIN_INTERVAL`   | Katılma kontrol aralığı (saniye cinsinden)       | `300`      |
 | `KINTARO_JUMP_VOICE_AUTO_CHANNEL_ID`      | Hedef ses kanalı ID'si                           | —          |
 
-## ⭐ Main Bot (Kintaro) <a id="main-bot"></a>
+Tabloda yer alan değerler örnektir. Koda gömülü varsayılan değer yoktur. Boş bırakılan ya da `true` olmayan bir değişken kapalı sayılır. `KINTARO_JUMP_VOICE_AUTO` açıksa aralık değeri mutlaka girilmelidir.
+
+## ⭐ Ana Bot (Kintaro) <a id="main-bot"></a>
 
 **Kintaro**, bu projenin asıl gelişmiş botudur. Standart bot şablonunu kapsamlı bir paketle genişleterek tam özellikli bir Discord sunucu yönetimi ve eğlence botu haline getirir.
 
-### 🎮 Commands
+### 🎮 Komutlar <a id="commands"></a>
 
 #### `/ping`
 
@@ -159,7 +164,7 @@ Basit bir gecikme süresi kontrol komutu. Botun çevrimiçi ve yanıt verebilir 
 
 Bir kullanıcının profil resmini tam çözünürlükte (1024×1024) görüntüler.
 
-| Option  | Type      | Required |
+| Seçenek  | Tür      | Zorunlu |
 | ------- | --------- | ------- |
 | `user`  | Kullanıcı | ✅      | 
 
@@ -177,7 +182,7 @@ Bir kullanıcının profil resmini tam çözünürlükte (1024×1024) görüntü
 
 Bir kullanıcının profil afişini tam çözünürlükte görüntüler.
 
-| Option  | Type      | Required |
+| Seçenek  | Tür      | Zorunlu |
 | ------- | --------- | -------  |
 | `user`  | Kullanıcı | ✅      |
 
@@ -195,7 +200,7 @@ Bir kullanıcının profil afişini tam çözünürlükte görüntüler.
 
 Sunucuya özel kapsamlı bilgilerle birlikte bir kullanıcı için ayrıntılı bir profil kartı gösterir.
 
-| Option  | Type      | Required |
+| Seçenek  | Tür      | Zorunlu |
 | ------- | --------- | ------- | 
 | `user`  | Kullanıcı | ❌      | 
 
@@ -252,7 +257,7 @@ Kintaro botunun kendisi hakkında bilgileri gösterir.
 
 Geçerli kanaldan belirtilen sayıda mesajı toplu olarak siler.
 
-| Option   | Type    | Required |
+| Seçenek   | Tür    | Zorunlu |
 | -------- | -------- | ------- |
 | `amount` | Tam Sayı | ✅     |
 
@@ -269,7 +274,7 @@ Geçerli kanaldan belirtilen sayıda mesajı toplu olarak siler.
 
 Belirtilen bir metin kanalına özel bir mesaj gönderir.
 
-| Option  | Type  | Required | Description               |
+| Seçenek  | Tür  | Zorunlu | Açıklama               |
 | ------- | ----- | ------- | -------------------------- |
 | `kanal` | Kanal | ✅      | Hedef metin kanalı         |
 | `mesaj` | Metin | ✅      | Gönderilecek mesaj içeriği |
@@ -287,7 +292,7 @@ Belirtilen bir metin kanalına özel bir mesaj gönderir.
 
 İçeriği ve embed'leri koruyarak bir mesajı bir kanaldan diğerine kopyalar.
 
-| Option         | Type  | Required | Description             |
+| Seçenek         | Tür  | Zorunlu | Açıklama             |
 | -------------- | ----- | ------- | ------------------------ |
 | `hedef_kanal`  | Kanal | ✅      | Hedef kanal              |
 | `kaynak_kanal` | Kanal | ✅      | Kaynak kanal             |
@@ -305,7 +310,7 @@ Belirtilen bir metin kanalına özel bir mesaj gönderir.
 
 Kullanıcıların rol atamak/kaldırmak için tıklayabileceği butonlar içeren etkileşimli bir rol seçici mesajı oluşturur.
 
-| Option   | Type  | Required | Description                                  |
+| Seçenek   | Tür  | Zorunlu | Açıklama                                  |
 | -------- | ----- | ------- | --------------------------------------------- |
 | `kanal`  | Kanal | ✅      | Rol seçicinin gönderileceği kanal             |
 | `mod`    | Seçim | ✅      | `tek_rol` veya `coklu_rol`                    |
@@ -342,7 +347,7 @@ Botun, komutu yazan kişinin o anda bulunduğu ses kanalına katılmasını sağ
 
 Komutu yazan kişi ile seçilen bir kullanıcı arasındaki uyumluluk yüzdesini, özel olarak oluşturulmuş bir görsel eşliğinde üreten eğlenceli bir komut.
 
-| Option  | Type      | Required | Description                           |
+| Seçenek  | Tür      | Zorunlu | Açıklama                           |
 | ------- | --------- | ------- | -------------------------------------- |
 | `user`  | Kullanıcı | ✅      | ship istenen kullanıcı                 |
 
@@ -354,7 +359,7 @@ Komutu yazan kişi ile seçilen bir kullanıcı arasındaki uyumluluk yüzdesini
 
 #
 
-### 🎯 Events <a id="events"></a>
+### 🎯 Olaylar <a id="events"></a>
 
 #### 1. Giriş/Çıkış Mesajları (`kintaroEntryExit`)
 
@@ -362,7 +367,7 @@ Komutu yazan kişi ile seçilen bir kullanıcı arasındaki uyumluluk yüzdesini
 
 Üyeler sunucuya katıldığında veya ayrıldığında belirlenmiş bir kanala gönderilen basit hoş geldin ve güle güle mesajları.
 
-#### 2.Guard Sistemi (`kintaroEntryExitGuard`)
+#### 2. Guard Sistemi (`kintaroEntryExitGuard`)
 
 > **Etkinleştirme:** `KINTARO_ENTRY_EXIT_GUARD=true`
 
@@ -429,7 +434,7 @@ KINTARO_ENTRY_EXIT_GUARD_VERIFIED_ROLE=       # Doğrulama aşamasından sonra a
 
 # ─── Auto Voice Join ───
 KINTARO_JUMP_VOICE_AUTO=true                  # Otomatik ses kanalına katılmayı etkinleştir
-KINTARO_JUMP_VOICE_AUTO_JOIN_INTERVAL=300     # Kontrol aralığı (saniye cinsinden) (varsayılan: 300)
+KINTARO_JUMP_VOICE_AUTO_JOIN_INTERVAL=300     # Kontrol aralığı (saniye cinsinden) (otomatik ses katılımı açıkken zorunludur)
 KINTARO_JUMP_VOICE_AUTO_CHANNEL_ID=           # Hedef ses kanalı ID'si
 
 # ─── Auto Responder ───
@@ -438,7 +443,7 @@ KINTARO_AUTO_RESPONSER=true                   # Otomatik mesaj yanıtlarını et
 
 ## 🚀 Kurulum <a id="installation"></a>
 
-### Gereksinimler <a id="gereksinimler"></a>
+### Gereksinimler <a id="requirements"></a>
 
 - **Node.js**: v18 veya daha yüksek bir sürüm
 - **npm**: Node.js ile birlikte gelir
@@ -451,6 +456,8 @@ KINTARO_AUTO_RESPONSER=true                   # Otomatik mesaj yanıtlarını et
 git clone https://github.com/xkintaro/kintaro-discord-bots.git
 cd kintaro-discord-bots
 ```
+
+> **Not:** Kök dizindeki `run.js`, `deploy.js`, `clear.js` ve `install-requirements.js` dosyaları bot yollarını `C:\kintaro-discord-bots\all\<bot>` olarak sabit kullanır. Depoyu `C:\kintaro-discord-bots` dizinine klonlayın ya da bu dosyalardaki yolları kendi dizininize göre değiştirin.
 
 2. **Tüm botların bağımlılıklarını tek seferde yükleyin:**
 
@@ -540,9 +547,11 @@ kintaro-discord-bots/
 ├── deploy.js
 ├── install-requirements.bat
 ├── install-requirements.js
+├── LICENSE
+├── README-TR.md
+├── README.md
 ├── run.bat
-├── run.js
-└── README.md
+└── run.js
 ```
 
 ## 📄 Lisans <a id="license"></a>
@@ -552,5 +561,5 @@ Bu proje MIT Lisansı ile lisanslanmıştır. Detaylar için [LICENSE](LICENSE) 
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>

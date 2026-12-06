@@ -2,14 +2,14 @@
   <img src="https://img.shields.io/badge/Language-English-blue?style=flat-square&logo=google-translate&logoColor=white" alt="English">
 </a>
 <a href="README-TR.md">
-  <img src="https://img.shields.io/badge/Dil-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
+  <img src="https://img.shields.io/badge/Language-Türkçe-red?style=flat-square&logo=google-translate&logoColor=white" alt="Türkçe">
 </a>
 
   <br />
   <br />
 
 <div align="center">
-  <img src="md/logo.png" width="120" height="120" />
+  <img src="readme-assets/readme-logo.png" width="120" height="120" />
   <br />
   <br />
 
@@ -22,12 +22,15 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
 
   <p>
-    <a href="#architectural">Architecture</a> •
+    <a href="#about">About</a> •
+    <a href="#what-you-need-to-know">What You Need to Know</a> •
+    <a href="#architecture">Architecture</a> •
     <a href="#security">Security</a> •
-    <a href="#standart-bots">Standard Bots</a> •
+    <a href="#standard-bots">Standard Bots</a> •
     <a href="#main-bot">Main Bot</a> •
     <a href="#environment-variables">Configuration</a> •
     <a href="#installation">Installation</a> •
+    <a href="#project-structure">Project Structure</a> •
     <a href="#license">License</a>
   </p>
 
@@ -35,7 +38,7 @@
   <br />
 </div>
 
-## 📋 About
+## 📋 About <a id="about"></a>
 
 **Kintaro Discord Bots** is a project built in a monorepo structure designed to run multiple Discord bots simultaneously on a single machine. The project contains a total of **11 Discord bots** developed using **discord.js v14**.
 
@@ -57,7 +60,7 @@ All bots follow a modular command/event handler structure, and each is configure
 
 For detailed control, each bot's individual `deploy.js` and `clear.js` files can also be run one by one.
 
-## 🏗️ Architecture <a id="architectural"></a>
+## 🏗️ Architecture <a id="architecture"></a>
 
 Each bot follows a flat monorepo structure, living in its own folder inside the `all/` directory.
 
@@ -108,7 +111,7 @@ All bots have a built-in two-layer security system. Preferences are managed from
 - `KINTARO_BOT_PUBLIC=false`: The bot only works on the authorized server (`GUILD_ID`). When added to another server, it sends a warning and leaves automatically.
 - `KINTARO_BOT_QUIT_UNVERIFIED_ALL_SERVERS=true`: At startup, the bot checks all servers it is currently in and leaves those that do not match the authorized `GUILD_ID`.
 
-## 🔷 Standard Bots <a id="standart-bots"></a>
+## 🔷 Standard Bots <a id="standard-bots"></a>
 
 The following **10 bots** share the same lightweight architecture.
 
@@ -128,7 +131,7 @@ Each standard bot includes the following capabilities:
 
 ### Standard Bot Environment Variables
 
-| Variable                                  | Description                                      | Default    |
+| Variable                                  | Description                                      | Example     |
 | ----------------------------------------- | ------------------------------------------------ | ---------- |
 | `DISCORD_TOKEN`                           | Bot authentication token                         | —          |
 | `CLIENT_ID`                               | Bot application client ID                        | —          |
@@ -139,11 +142,13 @@ Each standard bot includes the following capabilities:
 | `KINTARO_JUMP_VOICE_AUTO_JOIN_INTERVAL`   | Join check interval (in seconds)                 | `300`      |
 | `KINTARO_JUMP_VOICE_AUTO_CHANNEL_ID`      | Target voice channel ID                          | —          |
 
+The values in the table are examples. There are no built-in defaults. A variable that is empty or not `true` is treated as disabled. When `KINTARO_JUMP_VOICE_AUTO` is enabled, the interval value must be set.
+
 ## ⭐ Main Bot (Kintaro) <a id="main-bot"></a>
 
 **Kintaro** is the main advanced bot of this project. It extends the standard bot template with a comprehensive package, making it a full-featured Discord server management and entertainment bot.
 
-### 🎮 Commands
+### 🎮 Commands <a id="commands"></a>
 
 #### `/ping`
 
@@ -273,8 +278,8 @@ Sends a custom message to a specified text channel.
 
 | Option    | Type    | Required | Description                     |
 | --------- | ------- | -------- | ------------------------------- |
-| `channel` | Channel | ✅       | Target text channel             |
-| `message` | Text    | ✅       | Message content to be sent      |
+| `kanal`   | Channel | ✅       | Target text channel             |
+| `mesaj`   | Text    | ✅       | Message content to be sent      |
 
 **Features:**
 
@@ -291,9 +296,9 @@ Copies a message from one channel to another, preserving content and embeds.
 
 | Option           | Type    | Required | Description                   |
 | ---------------- | ------- | -------- | ----------------------------- |
-| `target_channel` | Channel | ✅       | Target channel                |
-| `source_channel` | Channel | ✅       | Source channel                |
-| `message_id`     | Text    | ✅       | ID of the message to be copied|
+| `hedef_kanal`  | Channel | ✅       | Target channel                |
+| `kaynak_kanal` | Channel | ✅       | Source channel                |
+| `mesaj_id`     | Text    | ✅       | ID of the message to be copied|
 
 **Features:**
 
@@ -309,15 +314,15 @@ Creates an interactive role picker message containing buttons that users can cli
 
 | Option     | Type    | Required | Description                                       |
 | ---------- | ------- | -------- | ------------------------------------------------- |
-| `channel`  | Channel | ✅       | Channel where the role picker will be sent        |
-| `mode`     | Choice  | ✅       | `single_role` or `multi_role`                     |
-| `roles`    | Text    | ✅       | Role tags (e.g., `@Role1 @Role2 @Role3`)          |
-| `message`  | Text    | ✅       | Description message to be displayed above buttons |
+| `kanal`    | Channel | ✅       | Channel where the role picker will be sent        |
+| `mod`      | Choice  | ✅       | `tek_rol` or `coklu_rol`                          |
+| `roller`   | Text    | ✅       | Role tags (e.g., `@Role1 @Role2 @Role3`)          |
+| `mesaj`    | Text    | ✅       | Description message to be displayed above buttons |
 
 **Features:**
 
-- **Single Role Mode (`single_role`)** — Only one role from the picker can be active at a time. When a new role is selected, the previous one is automatically removed
-- **Multi Role Mode (`multi_role`)** — Users can toggle multiple roles independently
+- **Single Role Mode (`tek_rol`)** — Only one role from the picker can be active at a time. When a new role is selected, the previous one is automatically removed
+- **Multi Role Mode (`coklu_rol`)** — Users can toggle multiple roles independently
 - Automatically creates role buttons arranged in rows
 - Includes a red "Remove All Roles" button for a quick reset
 - Has a 1-second cooldown on button interactions to prevent spam
@@ -431,7 +436,7 @@ KINTARO_ENTRY_EXIT_GUARD_VERIFIED_ROLE=       # Role ID assigned after verificat
 
 # ─── Auto Voice Join ───
 KINTARO_JUMP_VOICE_AUTO=true                  # Enable automatic voice channel join
-KINTARO_JUMP_VOICE_AUTO_JOIN_INTERVAL=300     # Check interval (in seconds) (default: 300)
+KINTARO_JUMP_VOICE_AUTO_JOIN_INTERVAL=300     # Check interval (in seconds) (required when automatic voice join is enabled)
 KINTARO_JUMP_VOICE_AUTO_CHANNEL_ID=           # Target voice channel ID
 
 # ─── Auto Responder ───
@@ -440,7 +445,7 @@ KINTARO_AUTO_RESPONSER=true                   # Enable automatic message respons
 
 ## 🚀 Installation <a id="installation"></a>
 
-### Requirements <a id="gereksinimler"></a>
+### Requirements <a id="requirements"></a>
 
 - **Node.js**: v18 or higher
 - **npm**: Comes with Node.js
@@ -453,6 +458,8 @@ KINTARO_AUTO_RESPONSER=true                   # Enable automatic message respons
 git clone https://github.com/xkintaro/kintaro-discord-bots.git
 cd kintaro-discord-bots
 ```
+
+> **Note:** The root files `run.js`, `deploy.js`, `clear.js` and `install-requirements.js` use the fixed bot paths `C:\kintaro-discord-bots\all\<bot>`. Clone the repository to `C:\kintaro-discord-bots` or change the paths in these files to match your directory.
 
 2. **Install all bot dependencies at once:**
 
@@ -542,9 +549,11 @@ kintaro-discord-bots/
 ├── deploy.js
 ├── install-requirements.bat
 ├── install-requirements.js
+├── LICENSE
+├── README-TR.md
+├── README.md
 ├── run.bat
-├── run.js
-└── README.md
+└── run.js
 ```
 
 ## 📄 License <a id="license"></a>
@@ -554,5 +563,5 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 #
 
 <p align="center">
-  <sub>❤️ Developed by "Mustafa TAŞAL" (kintaro)</sub>
+  <sub>❤️ Mustafa TAŞAL (kintaro)</sub>
 </p>
